@@ -1,0 +1,123 @@
+/* Цвета и размеры в одном месте, чтобы их было легко менять */
+:root {
+    --accent: #6c5ce7;
+    --accent-dark: #5848d6;
+    --text: #2d3436;
+    --muted: #636e72;
+    --border: #dfe3e8;
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Страница: градиентный фон, карточка по центру */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 50%, #74b9ff 100%);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+}
+
+/* Карточка */
+body > div {
+    width: 100%;
+    max-width: 380px;
+    padding: 40px 32px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+body > div:hover {
+    transform: scale(1.03);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Форма: всё идёт столбиком */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Подписи */
+label {
+    margin: 16px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+label:first-child {
+    margin-top: 0;
+}
+
+/* Поля ввода */
+input[type="text"],
+input[type="password"] {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #f8f9fb;
+    font-size: 15px;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input[type="text"]:hover,
+input[type="password"]:hover {
+    border-color: #a29bfe;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.08);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15);
+}
+
+/* Кнопка */
+input[type="submit"] {
+    margin-top: 28px;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+input[type="submit"]:hover {
+    background: var(--accent-dark);
+    box-shadow: 0 6px 16px rgba(108, 92, 231, 0.35);
+}
+
+input[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+/* Сообщение об ошибке */
+.error {
+    margin-top: 20px;
+    padding: 12px 14px;
+    border-left: 4px solid #e74c3c;
+    border-radius: 6px;
+    background: #fdecea;
+    font-size: 14px;
+    color: #b03a2e;
+}
