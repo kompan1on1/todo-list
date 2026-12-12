@@ -20,7 +20,28 @@
         <?php if ($error): ?>
             <div class="error"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
+        <?php if ($success): ?>
+            <div style="color: green" class='success'>
+                <?= htmlspecialchars($success) ?><span id="countdown" class="countdown">3</span> сек... 
+            </div>
+
+            <script>
+                let seconds = 3; 
+                const countdownEl = document.getElementById('countdown'); 
+
+                const timer = setInterval(() => {
+                    seconds--;  
+                    if (seconds > 0) {
+                        countdownEl.textContent = seconds; 
+                    } else {
+                        clearInterval(timer); 
+                        window.location.href = 'login.php'; 
+                    }
+                }, 1000 ); 
+            </script>
+        <?php endif; ?>
     </div>
 </body>
 </html>
+
 

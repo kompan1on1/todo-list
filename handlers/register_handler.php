@@ -10,6 +10,7 @@ require_once __DIR__ . '/../src/registration_validator.php';
 ensure_session_started();
 
 $error = '';
+$success = ''; 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') 
 {
@@ -22,12 +23,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
 
         $login = $validator->getLogin(); 
         $hashed_pass = password_hash($validator->getPass(), PASSWORD_DEFAULT);
-        $repository->create($login, $hashed_pass);
+        if (empty($_GET['test_mode'])) 
+        {
+            $repository->create($login, $hashed_pass);
+        }
 
-        header('Location: login.php');
-        exit;
+        $success = 'Регистрация прошла успешно! Перенаправление через ';
+        header('Refresh: 3; url=login.php'); 
     } catch (InvalidArgumentException $e) {
         $error = $e->getMessage();
     }
 }
-
