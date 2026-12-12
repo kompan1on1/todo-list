@@ -7,13 +7,17 @@ declare(strict_types=1);
  */
 class RegistrationValidator
 {
-    public array $data;
-    public UserRepository $repository;
+    private string $login; 
+    private string $pass; 
+    private string $repass; 
+    private UserRepository $repository;
 
     public function __construct(array $post_data, UserRepository $repository)
     {
-        $this->data = $post_data;
-        $this->repository = $repository;
+        $this->login = trim((string)($post_data['login'] ?? '')); 
+        $this->pass = (string)($post_data['pass'] ?? ''); 
+        $this->repass = (string)($post_data['repass'] ?? ''); 
+        $this->repository = $repository; 
     }
 
     public function validate(): void
@@ -23,30 +27,38 @@ class RegistrationValidator
         $this->validateUserExists();
     }
 
+    public function getLogin(): string 
+    {
+        return $this->login; 
+    }
+
+    public function getPass(): string 
+    {
+        return $this->pass; 
+    }
+
     protected function validateEmptyFields(): void
     {
-        $login = trim((string) ($this->data['login'] ?? ''));
-        $pass = (string) ($this->data['pass'] ?? '');
-        $repass = (string) ($this->data['repass'] ?? '');
 
-        if ($login === '' || $pass === '' || $repass === '') {
-            throw new Exception('Заполните все поля');
+        if ($this->login === '' || $this->pass === '' || $this->repass === '') 
+        {
+            throw new InvalidArgumentException('Заполните все поля');
         }
     }
 
     protected function validatePasswordMatch(): void
     {
-        if (($this->data['pass'] ?? '') !== ($this->data['repass'] ?? '')) {
-            throw new Exception('Пароли должны совпадать');
+        if ($this->pass !== $this->repass) 
+        {
+            throw new InvalidArgumentException('Пароли должны совпадать');
         }
     }
 
     protected function validateUserExists(): void
     {
-        $login = trim((string) ($this->data['login'] ?? ''));
-
-        if ($this->repository->userExists($login)) {
-            throw new Exception('Пользователь с таким именем уже существует');
+        if ($this->repository->userExists($this->login)) 
+        {
+            throw new InvalidArgumentException('Пользователь с таким именем уже существует');
         }
     }
 }

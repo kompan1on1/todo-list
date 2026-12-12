@@ -11,20 +11,22 @@ ensure_session_started();
 
 $error = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') 
+{
+    try 
+    {
         $repository = new UserRepository(get_users_pdo());
         $validator = new RegistrationValidator($_POST, $repository);
 
         $validator->validate();
 
-        $login = trim((string) $_POST['login']);
-        $hashed_pass = password_hash((string) $_POST['pass'], PASSWORD_DEFAULT);
+        $login = $validator->getLogin(); 
+        $hashed_pass = password_hash($validator->getPass(), PASSWORD_DEFAULT);
         $repository->create($login, $hashed_pass);
 
         header('Location: login.php');
         exit;
-    } catch (Exception $e) {
+    } catch (InvalidArgumentException $e) {
         $error = $e->getMessage();
     }
 }
