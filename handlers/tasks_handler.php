@@ -6,7 +6,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../src/auth.php';
 require_once __DIR__ . '/../src/task_repository.php';
 
-$user_id = require_auth('login.php');
+$user_id = Auth::require_auth('login.php');
 $username = (string) ($_SESSION['username'] ?? '');
 $edit_id = isset($_GET['edit']) ? (int) $_GET['edit'] : 0;
 
@@ -14,7 +14,7 @@ $task_repository = new TaskRepository(get_tasks_pdo());
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['logout'])) {
-        logout_user('login.php');
+        Auth::logout_user('login.php');
     }
 
     if (isset($_POST['page'])) {

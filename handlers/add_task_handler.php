@@ -6,7 +6,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../src/auth.php';
 require_once __DIR__ . '/../src/task_repository.php';
 
-$user_id = require_auth('login.php');
+$user_id = Auth::require_auth('login.php');
 
 $error = '';
 $task_added = false;

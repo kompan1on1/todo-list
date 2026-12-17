@@ -6,7 +6,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../src/auth.php';
 require_once __DIR__ . '/../src/user_repository.php';
 
-redirect_if_authenticated('index.php');
+Auth::redirect_if_authenticated('index.php');
 
 $error = '';
 $username = '';
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($user !== null) {
             if (password_verify($password, $user['password'])) {
-                login_user((int) $user['id'], $user['username']);
+                Auth::login_user((int) $user['id'], $user['username']);
                 header('Location: index.php');
                 exit;
             }

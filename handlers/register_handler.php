@@ -7,7 +7,7 @@ require_once __DIR__ . '/../src/auth.php';
 require_once __DIR__ . '/../src/user_repository.php';
 require_once __DIR__ . '/../src/registration_validator.php';
 
-ensure_session_started();
+Auth::ensure_session_started();
 
 $error = '';
 $success = ''; 
