@@ -9,7 +9,8 @@
     <div class="container">
         <form method="post" action="">
             <label>Login:</label>
-            <input type="text" name="login">
+            <input type="text" name="login" 
+                   value="<?= htmlspecialchars($_POST['login'] ?? '') ?>">
             <label>Password:</label>
             <input type="password" name="pass" maxlength="16" minlength="4">
             <label>Repass:</label>

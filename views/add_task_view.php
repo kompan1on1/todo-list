@@ -7,7 +7,8 @@
 <body>
     <pre>
     <form method="post" action="">
-        Title:       <input type="text" name="title">
+        Title:       <input type="text" name="title"
+                            value="<?= htmlspecialchars($_POST['title'] ?? '')?>">
         Description: <input type="text" name="task">
                      <input type="submit" value="Add">
     </form>
